@@ -1,0 +1,102 @@
+/*
+  Design tokens. No other color, size or spacing should appear below.
+  Font sizes: 18, 14, 12. Spacing: 8, 16. Only the chat bubbles have rounded corners.
+*/
+:root {
+  --ink: #1c1d22;
+  --white: #ffffff;
+  --gray: #e8e9ed;
+  --violet: #654ef5;
+  --cyan: #6ee2f8;
+  --pink: #da6b93;
+  --amber: #f0b962;
+  /* Buttons only */
+  --blue: #1d4ed8;
+  --green: #15803d;
+  --red: #c62828;
+  --control: 40px;
+}
+
+* { box-sizing: border-box; margin: 0; border-radius: 0; }
+body { font: 14px system-ui; background: var(--gray); color: var(--ink); }
+#root { display: flex; flex-direction: column; height: 100vh; }
+
+/* Controls share one height and one look */
+button, input { font: inherit; height: var(--control); border: 0; }
+textarea { font: inherit; border: 0; padding: 8px; }
+button { padding: 0 16px; background: var(--gray); color: var(--ink); font-weight: 600; cursor: pointer; }
+input { width: 100%; min-width: 0; padding: 0 8px; }
+input, textarea { background: var(--gray); color: var(--ink); }
+::placeholder { color: var(--ink); opacity: 0.5; }
+button:disabled { cursor: default; opacity: 0.5; }
+button:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--violet); }
+:focus-visible { outline: 2px solid var(--violet); outline-offset: 0; }
+
+/* Top bar */
+.topBar { display: flex; flex-shrink: 0; align-items: center; gap: 8px; height: 56px; padding: 0 16px; background: var(--ink); color: var(--white); }
+.topBar h1 { font-size: 18px; }
+.status { font-size: 12px; color: var(--cyan); }
+.status.off { color: var(--pink); font-weight: 700; }
+.actions { display: flex; gap: 8px; margin-left: auto; }
+.actions button { background: var(--white); }
+.actions .muted, .actions .danger { background: var(--red); color: var(--white); }
+
+/* Layout */
+.workspace { flex: 1; min-height: 0; display: flex; gap: 16px; padding: 16px; }
+.conversation { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.profiles { display: flex; flex-direction: column; gap: 16px; }
+.profiles { width: 300px; overflow-y: auto; }
+
+/* Cards */
+.card { display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px; background: var(--white); }
+.profiles .card { flex-shrink: 0; }
+.card h2 { margin: 0 -16px 8px; padding: 8px 16px; font-size: 18px; background: var(--ink); color: var(--white); }
+/* The color says which language each person speaks */
+.card.lang-en h2 { background: var(--cyan); color: var(--ink); }
+.card.lang-es h2 { background: var(--amber); color: var(--ink); }
+.card.interpreter h2 { background: var(--pink); color: var(--ink); }
+.card h2 button { display: flex; justify-content: space-between; align-items: center; width: 100%; height: auto; padding: 0; background: none; color: inherit; font: inherit; font-weight: 700; }
+.card h2 button span { font-size: 12px; }
+.cardBody { display: flex; flex-direction: column; gap: 8px; }
+[hidden] { display: none !important; }
+.language .lang-en[aria-pressed="true"] { background: var(--cyan); }
+.language .lang-es[aria-pressed="true"] { background: var(--amber); }
+.profiles .confirm { flex-shrink: 0; background: var(--violet); color: var(--white); }
+/* A folded, confirmed card is just its colored title. */
+.card:has(> .cardBody[hidden]:nth-child(2)) { padding-bottom: 0; }
+.card:has(> .cardBody[hidden]:nth-child(2)) h2 { margin-bottom: 0; }
+.card h3 { margin-top: 8px; padding-top: 16px; border-top: 2px solid var(--gray); font-size: 14px; }
+
+/* Patient fields */
+.ageRow { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+.segmented { display: flex; gap: 8px; }
+.segmented button { flex: 1; }
+.segmented .masculino[aria-pressed="true"] { background: var(--blue); color: var(--white); }
+.segmented .femenino[aria-pressed="true"] { background: var(--pink); }
+.checklist { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checklist li { display: flex; align-items: center; gap: 8px; }
+.checklist span { flex: 1; }
+.choice { width: 32px; height: 32px; padding: 0; }
+.choice.yes[aria-pressed="true"] { background: var(--green); color: var(--white); }
+.choice.no[aria-pressed="true"] { background: var(--red); color: var(--white); }
+.medication { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px; border: 2px solid var(--gray); }
+.medication button { grid-column: 1 / -1; }
+
+/* Start and errors */
+.startPanel { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: auto; }
+.startPanel .primary { min-width: 160px; background: var(--violet); color: var(--white); font-size: 18px; }
+.hint { font-size: 12px; }
+.error { padding: 8px 16px; background: var(--pink); color: var(--ink); }
+
+/* Chat: only the message bubbles are rounded */
+.chat { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--white); }
+.message { align-self: flex-start; max-width: 72%; padding: 8px 16px; border-radius: 16px; }
+.message.lang-en { background: var(--cyan); }
+.message.lang-es { background: var(--amber); }
+.message.me { align-self: flex-end; background: var(--violet); color: var(--white); }
+.speaker { font-size: 12px; font-weight: 700; }
+button.speaker { height: auto; padding: 0; background: none; }
+.translation { font-style: italic; }
+mark { background: none; color: inherit; font-weight: 700; text-decoration: underline; }
+.partial { font-style: italic; }
+.partial.mine { align-self: flex-end; }
